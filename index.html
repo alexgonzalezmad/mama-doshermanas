@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Galería Navideña</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(180deg, #8b0000, #0b3d0b);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ❄️ NIEVE */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            user-select: none;
+            pointer-events: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🎄 Galería Navideña 🎄</h1>
+    <p>Espíritu de Navidad</p>
+</header>
+
+<section class="gallery">
+    <img src="xmas-image1.png" alt="Navidad 1">
+    <img src="xmas-image2.png" alt="Navidad 2">
+    <img src="xmas-image3.png" alt="Navidad 3">
+    <img src="xmas-image4.jpg" alt="Navidad 4">
+    <img src="xmas-image5.jpg" alt="Navidad 5">
+    <img src="xmas-image6.jpg" alt="Navidad 6">
+    <img src="xmas-image7.jpg" alt="Navidad 7">
+    <img src="xmas-image8.jpg" alt="Navidad 8">
+    <img src="xmas-image9.jpg" alt="Navidad 9">
+</section>
+
+<footer>
+    ❄️ Feliz Navidad ❄️
+</footer>
+
+<script>
+    // Generador de nieve
+    function createSnowflake() {
+        const snowflake = document.createElement("div");
+        snowflake.classList.add("snowflake");
+        snowflake.innerHTML = "❄";
+
+        snowflake.style.left = Math.random() * window.innerWidth + "px";
+        snowflake.style.fontSize = Math.random() * 10 + 10 + "px";
+        snowflake.style.opacity = Math.random();
+        snowflake.style.animationDuration = Math.random() * 5 + 5 + "s";
+
+        document.body.appendChild(snowflake);
+
+        setTimeout(() => {
+            snowflake.remove();
+        }, 10000);
+    }
+
+    setInterval(createSnowflake, 200);
+</script>
+
+</body>
+</html>
